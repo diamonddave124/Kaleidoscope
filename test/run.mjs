@@ -97,6 +97,9 @@ function calm(rows, sc) {
   check(sc, 'global zoom change per 60 Hz frame (max)', m.zoomStepMax60 * 100, '<', 0.5, '% (raw per-frame max ' + (m.zoomStepMaxRaw * 100).toFixed(3) + '%)');
   check(sc, 'rotation-velocity change per 60 Hz frame (max)', m.rotJerkMax60, '<', 0.6, '°/s (raw ' + m.rotJerkMaxRaw.toFixed(3) + ')');
   check(sc, 'hue change per 60 Hz frame (max)', m.hueStepMax60, '<', 1.5, '°');
+  const flowAcc = []; for (let i = 1; i < rows.length; i++) flowAcc.push(Math.abs(rows[i].imgRotVel - rows[i - 1].imgRotVel) / Math.max(1e-3, rows[i].dt));
+  m.innerFlowAccP99 = q(flowAcc, 0.99);
+  info(sc, 'inner-flow acceleration p99 (beat surge, local)', m.innerFlowAccP99, '°/s²');
   if (diff60.length) check(sc, 'no hard cuts: frame-to-frame luminance diff per 60 Hz frame (max)', m.diffMax60, '<', 12, `(p50 ${m.diffP50.toFixed(2)}, p99 ${m.diffP99.toFixed(2)}; a hard cut ≈ 40–80)`);
   return m;
 }
@@ -286,8 +289,9 @@ if (want('tempo')) {
     const ratio = r.bpm / bpm;
     const octave = [0.5, 1, 2, 2 / 3, 1.5].reduce((b, x) => (Math.abs(ratio - x) < Math.abs(ratio - b) ? x : b), 1);
     // beat accuracy against the truth grid at the detected metrical level
-    const grid = octave >= 1 ? r.truth : r.truth.filter((_, i) => i % Math.round(1 / octave) === 0);
-    const hits = r.beats.filter((b) => b > 1 && b < r.truth.at(-1) - 0.5).map((b) => Math.min(...r.truth.map((x) => Math.abs(x - b))));
+    // at double time the off-beats are legitimate beats too
+    const grid = octave === 2 ? r.truth.flatMap((b, i) => (i + 1 < r.truth.length ? [b, (b + r.truth[i + 1]) / 2] : [b])) : r.truth;
+    const hits = r.beats.filter((b) => b > 1 && b < r.truth.at(-1) - 0.5).map((b) => Math.min(...grid.map((x) => Math.abs(x - b))));
     const within = hits.filter((e) => e <= 0.04).length / Math.max(1, hits.length);
     const label = `${bpm} BPM${o.swing ? ' swung' : ''}${o.halfTimeSnare ? ' half-time' : ''}`;
     rows.push({ label, detected: r.bpm, conf: r.conf, octave, within });
@@ -337,6 +341,7 @@ if (want('robust')) {
     const { ctx, page, errs } = await open({ w: 1280, h: 720 });
     await shot(page, 'ui-entry-empty', 'entry screen');
     await page.evaluate(async (fx) => { await __kaleido.load({ image: fx + 'painterly.png', audio: fx + 'drums120.wav' }); }, FIX);
+    await page.waitForTimeout(800);
     await shot(page, 'ui-entry-loaded', 'entry screen, both files loaded (bpm shown)');
     for (let i = 0; i < 4; i++) { await begin(page); await page.waitForTimeout(600); await page.evaluate(() => __kaleido.exit()); await page.waitForTimeout(300); }
     const c = await page.evaluate(() => __kaleido.S.counters);
@@ -410,6 +415,37 @@ if (want('robust')) {
     check(sc, 'Canvas2D fallback: no page errors', errs.length, '==', 0, errs.slice(0, 2).join(' | '));
     await ctx.close();
   }
+  { // no Worker → time-sliced main-thread analysis gives the same answer
+    const { ctx, page, errs } = await open({ w: 640, h: 360, track: 'drums120', initScript: () => { window.Worker = undefined; } });
+    const sum = await page.evaluate(() => __kaleido.summary());
+    check(sc, 'no Worker → main-thread analysis', sum.analysisMode, '==', 'main-thread');
+    check(sc, 'main-thread analysis: same tempo', Math.abs(sum.bpm - 120), '<', 1, `(${sum.bpm.toFixed(2)})`);
+    check(sc, 'main-thread analysis: no page errors', errs.length, '==', 0, errs.slice(0, 2).join(' | '));
+    await ctx.close();
+  }
+  { // very short, low-sample-rate clip
+    const { ctx, page, errs } = await open({ w: 640, h: 360 });
+    await page.addScriptTag({ url: base + '/test/lib/synth.js' });
+    const r = await page.evaluate(async (fx) => {
+      const t = await __synth.tone(0.6, 22050);
+      await __kaleido.load({ image: fx + 'tiny.png', audio: await (await fetch('data:audio/wav;base64,' + t.b64)).blob() });
+      await __kaleido.begin(); await new Promise((res) => setTimeout(res, 1500));
+      return { s: __kaleido.summary(), playing: __kaleido.S.isPlaying };
+    }, FIX);
+    check(sc, '0.6 s / 22.05 kHz clip: analyses, plays to the end, no errors', errs.length === 0 && r.s.scenes >= 1 && !r.playing, null, null, errs.slice(0, 2).join(' | '));
+    await ctx.close();
+  }
+  { // analysis failure → live-analyser fallback still reacts
+    const { ctx, page, errs } = await open({ w: 640, h: 360, track: 'drums120' });
+    await page.evaluate(() => { __kaleido.S.analysis = null; });
+    await begin(page); await page.waitForTimeout(1500);
+    await traceStart(page, { diff: true }); await page.waitForTimeout(5000);
+    const rows = await traceStop(page);
+    const pk = peaks(rows, 'beatFx', 0.05, 0.25).length;
+    check(sc, 'live-analyser fallback: reacts to beats (peaks in 5 s)', pk, '>=', 6);
+    check(sc, 'live-analyser fallback: no page errors', errs.length, '==', 0, errs.slice(0, 2).join(' | '));
+    await ctx.close();
+  }
   { // double-click: file:// URL, fixtures fetched over CORS
     const url = pathToFileURL(path.join(root, 'kaleidoscope.html')).href + '?debug';
     const { ctx, page, errs } = await open({ w: 960, h: 540, url });
@@ -443,6 +479,20 @@ if (want('robust')) {
 }
 
 // ═══ report ════════════════════════════════════════════════════════════════
+{ // contact sheet of all screenshots
+  const files = fs.readdirSync(SHOTS).filter((f) => /\.(jpg|png)$/.test(f)).sort();
+  const page = await browser.newPage();
+  const data = await page.evaluate(async ([b, files]) => {
+    const ims = await Promise.all(files.map((f) => new Promise((res) => { const im = new Image(); im.onload = () => res([f, im]); im.onerror = () => res(null); im.src = b + '/test/results/shots/' + f; })));
+    const ok = ims.filter(Boolean), cw = 384, ch = 216, cols = 4, rows = Math.ceil(ok.length / cols);
+    const c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * (ch + 18); const g = c.getContext('2d');
+    g.fillStyle = '#060608'; g.fillRect(0, 0, c.width, c.height); g.font = '11px monospace'; g.fillStyle = '#ccc';
+    ok.forEach(([f, im], i) => { const x = (i % cols) * cw, y = Math.floor(i / cols) * (ch + 18); const k = Math.min(cw / im.width, ch / im.height); g.drawImage(im, x + (cw - im.width * k) / 2, y, im.width * k, im.height * k); g.fillText(f, x + 6, y + ch + 13); });
+    return c.toDataURL('image/jpeg', 0.85);
+  }, [base, files]);
+  fs.writeFileSync(path.join(RES, 'contact-sheet.jpg'), Buffer.from(data.split(',')[1], 'base64'));
+  await page.close();
+}
 await browser.close(); srv.close();
 const prev = fs.existsSync(path.join(RES, 'metrics.json')) && only ? JSON.parse(fs.readFileSync(path.join(RES, 'metrics.json'), 'utf8')) : {};
 fs.writeFileSync(path.join(RES, 'metrics.json'), JSON.stringify({ ...prev, ...metrics, results: [...(prev.results || []).filter((r) => !results.some((n) => n.scenario === r.scenario)), ...results] }, null, 1));
@@ -455,7 +505,7 @@ for (const r of all) {
   md += `| ${r.pass === null ? 'ℹ' : r.pass ? '✅' : '❌'} | ${r.name} | ${fmt(r.value)} | ${r.limit} | ${String(r.note).replace(/\|/g, '/')} |\n`;
 }
 const allShots = fs.readdirSync(SHOTS).filter((f) => /\.(jpg|png)$/.test(f)).sort();
-md += `\n## Screenshots\n\n` + allShots.map((f) => `![${f}](shots/${f})`).join('\n') + '\n';
+md += `\n## Screenshots\n\n![contact sheet](contact-sheet.jpg)\n\n` + allShots.map((f) => `![${f}](shots/${f})`).join('\n') + '\n';
 fs.writeFileSync(path.join(RES, 'report.md'), md);
 console.log(`\n${failed.length ? '✗' : '✓'} ${all.filter((r) => r.pass).length} passed, ${failed.length} failed → test/results/report.md`);
 process.exit(failed.length ? 1 : 0);

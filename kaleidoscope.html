@@ -174,7 +174,8 @@
     .uploads { flex-direction:column; gap:14px; }
     .drop { width:280px; min-height:100px; }
     .tagline { margin-bottom:36px; }
-    .controls-inner { flex-wrap:wrap; gap:8px 12px; padding:10px 12px; }
+    .controls-inner { flex-wrap:wrap; gap:8px 14px; padding:10px 12px; }
+    .divider { display:none; }
     .ctrl-group .slider { width:52px; }
     #hud { padding:14px 18px; }
     #controls { padding:12px 14px 16px; }
@@ -940,7 +941,7 @@ void main(){
       col += sc * s * tw * vis * uSpark.y * smoothstep(0.04, 0.22, r0);
     }
   }
-  col *= 1.0 + uExposure * (0.4 + 0.6 * exp(-r0 * r0 * 0.9));
+  col *= 1.0 + uExposure * (0.55 + 0.45 * exp(-r0 * r0 * 0.9));
   col += col * ring + vec3(0.02) * ring;
   // feedback: previous frame, slightly zoomed + turned → trails drift outward
   if (uFb.x > 0.001 || uEcho > 0.001) {
@@ -1014,7 +1015,8 @@ void main(){
   vec3 c = texture(uScene, vUv).rgb + texture(uGlow, vUv).rgb * uGlowAmt * uGlowTint;
   vec3 g = grade(c, uThA, uHueA);
   if (uThemeMix > 0.001) g = mix(g, grade(c, uThB, uHueB), uThemeMix);
-  vec3 x = max(g - 0.8, 0.0); g = min(g, vec3(0.8)) + x / (1.0 + x * 2.5);
+  // soft shoulder: highlights roll off instead of clipping to white
+  vec3 x = max(g - 0.72, 0.0); g = min(g, vec3(0.72)) + x / (1.0 + x * 3.2);
   vec2 v = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0);
   g *= mix(1.0, smoothstep(1.1, 0.22, length(v)), 0.62);
   g += (hash12(gl_FragCoord.xy + fract(uTime * 7.13) * 431.0) - 0.5) * (uGrain + 1.0 / 255.0);
@@ -1173,7 +1175,7 @@ function createGLRenderer(cv) {
       draw();
       // ── bloom ──
       u = quad(bloomA, progs.bright);
-      bindTex(0, tgt.tex, u.uSrc); gl.uniform2f(u.uTexel, 1 / tgt.w, 1 / tgt.h); gl.uniform1f(u.uThresh, 0.42); draw();
+      bindTex(0, tgt.tex, u.uSrc); gl.uniform2f(u.uTexel, 1 / tgt.w, 1 / tgt.h); gl.uniform1f(u.uThresh, 0.5); draw();
       u = quad(bloomB, progs.blur); bindTex(0, bloomA.tex, u.uSrc); gl.uniform2f(u.uDir, 1.6 / bloomA.w, 0); draw();
       u = quad(bloomA, progs.blur); bindTex(0, bloomB.tex, u.uSrc); gl.uniform2f(u.uDir, 0, 1.6 / bloomA.h); draw();
       // ── composite ──
@@ -1332,7 +1334,7 @@ function resize() {
   S.dpr = Math.min(window.devicePixelRatio || 1, 2);
   S.width = Math.max(1, window.innerWidth); S.height = Math.max(1, window.innerHeight);
   const px = S.width * S.dpr * S.height * S.dpr;
-  Q.maxScale = Math.min(1, Math.sqrt((renderer && renderer.kind === 'canvas2d' ? 2.2e6 : 4.2e6) / px));
+  Q.maxScale = Math.min(1, Math.sqrt((renderer && renderer.kind === 'canvas2d' ? 2.2e6 : 6.5e6) / px));
   if (Q.forced) Q.scale = Q.forced; else Q.scale = Math.min(Q.scale, Q.maxScale) || Q.maxScale;
   if (renderer) renderer.resize(S.width, S.height, S.dpr, Q.scale);
 }
@@ -1381,6 +1383,7 @@ function audibleCtxTime() {
   return ac.currentTime - clamp(lat, 0, 0.3);
 }
 function getPos() {
+  if (S.fakeT !== undefined) return S.fakeT;
   if (!S.isPlaying) return S.pausedAt;
   let p = S.offset + (audibleCtxTime() - S.startedAt);
   p = clamp(p, S.offset, S.duration);
@@ -1538,7 +1541,7 @@ const FEAT = newFeatures();
 const F = { ripples: new Float32Array(16), sparkCols: new Float32Array(9), glowTint: new Float32Array(3) };
 function resetDirector() {
   Object.assign(P, {
-    wall: 0, rot: 0, rotVel: 1.6, zoom: 1, imgRot: 0, imgRotVel: 0, cx: 0.5, cy: 0.5, vx: 0, vy: 0, wph: 0,
+    wall: 0, rot: 0, rotVel: 1.6, zoom: 1, imgRot: 0, imgRotVel: 0, imgBase: 2, cx: 0.5, cy: 0.5, vx: 0, vy: 0, wph: 0,
     scale: 0.42, hueBase: 0, hueDrift: 0, cent: 0.4, sat: 1, inner: 0, innerRot: 0, segA: S.segments, segB: S.segments, segMix: 0,
     gate: 0, settle: 1, react: MODES[S.mode].react, motion: MODES[S.mode].motion, fbMode: MODES[S.mode].fb, spark: MODES[S.mode].spark,
     beatLocal: 0, themeA: THEMES.indexOf(S.theme), themeB: THEMES.indexOf(S.theme), themeMix: 0,
@@ -1609,9 +1612,12 @@ function direct(dt) {
   // ── beat scale: local in-texture effects ──
   P.beatLocal = ease(P.beatLocal, f.beatLocal, 2.5, dt);
   const pulse = Math.cos(TAU * f.phase);                  // +1 on the beat
-  const pulseAmt = clamp(P.beatLocal * P.react * (0.4 + 0.6 * f.drive), 0, 1.2) * P.gate;
-  const imgT = (2.6 + 8 * f.drive) * P.motion * spd * (1 + 0.55 * pulseAmt * pulse) * (0.5 + 0.5 * P.gate) * plan.imgDir;
-  P.imgRotVel = ease(P.imgRotVel, imgT, P.imgRotVel * imgT < 0 ? 0.9 : 10, dt);
+  const pulseAmt = clamp(P.beatLocal * P.react * (0.4 + 0.6 * f.drive), 0, 1.2) * P.gate * P.settle;
+  // inner flow: a slowly eased base velocity (reverses gently between scenes)
+  // times a beat-locked surge that peaks on each beat
+  const imgBaseT = (2.6 + 8 * f.drive) * P.motion * spd * (0.5 + 0.5 * P.gate) * plan.imgDir;
+  P.imgBase = ease(P.imgBase, imgBaseT, 0.9, dt);
+  P.imgRotVel = P.imgBase * (1 + 0.85 * pulseAmt * pulse);
   P.imgRot += P.imgRotVel * dt * DEG;
 
   // beats are felt gently in quiet sections and fully in big ones
@@ -1619,12 +1625,12 @@ function direct(dt) {
   const beatFx = clamp(Math.max(f.envBeat, f.envLow * 0.8), 0, 1) * energy;
   const lift = f.lift;
   const o = {
-    bloom: R * (0.06 * beatFx + 0.06 * lift),
+    bloom: R * (0.07 * beatFx + 0.06 * lift),
     exposure: R * (0.13 * beatFx + 0.14 * lift),
     chroma: R * (0.011 * f.envMid * energy + 0.01 * lift),
     sparkD: clamp((0.02 + 0.09 * f.treble + 0.12 * f.envHigh * R * energy + 0.2 * lift * R) * P.spark, 0, 0.35),
     sparkB: 0.6 + 1.2 * f.envHigh * R * energy + 0.8 * lift * R,
-    glow: 0.24 + 0.3 * f.drive + 0.35 * beatFx * R + 0.4 * lift * R,
+    glow: Math.min(0.85, 0.22 + 0.25 * f.drive + 0.25 * beatFx * R + 0.3 * lift * R),
     fbZoom60: 1.0025 + 0.004 * f.drive + 0.006 * beatFx * R + 0.01 * lift * R,
   };
   // after seeks/resume, ease effect values instead of jumping
@@ -1644,9 +1650,9 @@ function direct(dt) {
       const amp = A.beatStr[j] * cg * shape(d, 0.085, 0.7) * R * energy * (A.beatInBar[j] === 0 ? 1 : 0.8) * P.settle;
       const dd = Math.max(0, d + 0.085);
       F.ripples[slot * 4] = 0.04 + 0.95 * dd;
-      F.ripples[slot * 4 + 1] = 0.02 * amp;
+      F.ripples[slot * 4 + 1] = 0.028 * amp;
       F.ripples[slot * 4 + 2] = 0.09 + 0.1 * dd;
-      F.ripples[slot * 4 + 3] = 0.1 * amp;
+      F.ripples[slot * 4 + 3] = 0.15 * amp;
       slot++;
     }
   } else if (f.envBeat > 0.02) {
@@ -1797,7 +1803,7 @@ window.addEventListener('drop', (e) => e.preventDefault());
    BEGIN / EXIT
    ═══════════════════════════════════════════════════════════════════════════ */
 async function begin() {
-  if (!S.image || !S.audioBuffer || S.analyzing) return;
+  if (S.active || !S.image || !S.audioBuffer || S.analyzing) return;
   try { initRenderer(); } catch (err) { showError(err.message); return; }
   const ac = ensureAudio();
   if (ac.state === 'suspended') { try { await ac.resume(); } catch (_) {} }
@@ -1909,6 +1915,7 @@ function startLoop() { if (!rafId) { lastNow = 0; rafId = requestAnimationFrame(
 function frame(now) {
   rafId = 0;
   if (!S.active) return;
+  if (S.offline) { rafId = requestAnimationFrame(frame); return; }
   rafId = requestAnimationFrame(frame);
   const dt = lastNow ? clamp((now - lastNow) / 1000, 0.0005, 0.1) : 1 / 60;
   lastNow = now;
@@ -2007,6 +2014,23 @@ if (DEBUG) {
         palette: S.imageInfo && S.imageInfo.palette, points: S.imageInfo && S.imageInfo.points };
     },
     grab() { return new Promise((res) => Trace.grabs.push(res)); },
+    /** frame-exact offline render: steps the director at 60 Hz from t0 (warm-up
+        first), returns PNG data URLs for the requested frame times. */
+    async offline(t0, times, { warm = 4, fps = 60 } = {}) {
+      S.offline = true; const wasPlaying = S.isPlaying; if (wasPlaying) pausePlayback();
+      S.isPlaying = true; resetDirector(); P.settle = 1;
+      if (resizePending) { resizePending = false; resize(); }
+      const dt = 1 / fps, out = {}, want = times.slice().sort((a, b) => a - b);
+      let t = t0 - warm, wi = 0;
+      while (wi < want.length) {
+        S.fakeT = Math.max(0, t); direct(dt); renderer.render(F);
+        if (t >= want[wi] - dt / 2) { out[want[wi]] = canvas.toDataURL('image/png'); wi++; }
+        t += dt;
+        if (((t * fps) | 0) % 30 === 0) await new Promise((r) => setTimeout(r, 0));
+      }
+      S.fakeT = undefined; S.isPlaying = false; S.offline = false;
+      return out;
+    },
     beats() { return S.analysis ? Array.from(S.analysis.beats) : []; },
     onsets() { return S.analysis ? Array.from(S.analysis.onsets) : []; },
   };

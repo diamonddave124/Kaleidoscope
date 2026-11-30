@@ -180,8 +180,15 @@
     return { b64: wavB64(buf), truth, duration: buf.duration };
   }
 
+  async function tone(sec, sr) {
+    const ctx = new OfflineAudioContext(1, Math.ceil(sec * sr), sr);
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 220; g.gain.value = 0.3;
+    o.connect(g).connect(ctx.destination); o.start(0);
+    const buf = await ctx.startRendering(); return { b64: wavB64(buf) };
+  }
+
   window.__synth = {
-    loop,
+    loop, tone,
     async track(name) { const { buf, truth } = await tracks[name](); return { b64: wavB64(buf), truth, duration: buf.duration }; },
     images() { return { 'painterly.png': paint(1600, 1000, 11), 'tall-alpha.png': paint(360, 1400, 23, { alpha: true, blobs: 60, strokes: 30 }), 'tiny.png': pixel(48) }; },
   };
