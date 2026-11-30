@@ -1,0 +1,1558 @@
+{
+ "drums120": {
+  "frames": 871,
+  "fps": 59.88023952095874,
+  "frameMsP95": 33.30000000000018,
+  "zoomStepMax60": 0.00015626729979465254,
+  "zoomStepMaxRaw": 0.0004583142479057667,
+  "zoomMin": 0.9799868823156996,
+  "zoomMax": 1.0192662527034935,
+  "rotJerkMax60": 0.015589165566289628,
+  "rotJerkMaxRaw": 0.045521888151172085,
+  "rotVelAbsMax": 4.983431130437987,
+  "hueStepMax60": 0.19861060729811122,
+  "diffP50": 1.8449790234346322,
+  "diffP99": 5.098524305555572,
+  "diffMax60": 5.61102909920998,
+  "innerFlowAccP99": 31.425629735272015,
+  "analysis": {
+   "renderer": null,
+   "analysisMode": "worker",
+   "duration": 30,
+   "bpm": 120.0003489213767,
+   "beatConf": 1,
+   "beats": 61,
+   "onsets": 118,
+   "sections": [
+    {
+     "start": 0,
+     "end": 30,
+     "intensity": 0.34706924271682177
+    }
+   ],
+   "scenes": 2,
+   "lifts": [],
+   "stats": {
+    "ref": 503.81964111328125,
+    "refG": [
+     15.799163818359375,
+     134.70098876953125,
+     357.9984130859375
+    ],
+    "acn": 0.9443408738718053,
+    "onsets": 118,
+    "beats": 61,
+    "novTh": 0.7
+   },
+   "palette": [
+    [
+     0.6525778533619107,
+     0.6578524964337207,
+     1
+    ],
+    [
+     0.9040634778409272,
+     0.7351945279822153,
+     1
+    ],
+    [
+     1,
+     0.769045536817132,
+     0.7443688011508653
+    ]
+   ],
+   "points": [
+    [
+     0.7,
+     0.7
+    ],
+    [
+     0.1,
+     0.09999999999999998
+    ],
+    [
+     0.5,
+     0.9
+    ],
+    [
+     0.7,
+     0.09999999999999998
+    ],
+    [
+     0.1,
+     0.7
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  "beatErrMs": [
+   -1.1,
+   -0.3,
+   -1.4,
+   -0.5,
+   -1.7,
+   -0.8,
+   0,
+   -1.1,
+   -0.2,
+   -1.4,
+   -0.5,
+   0.4,
+   -0.8,
+   0.1,
+   -1,
+   -0.2,
+   -1.3,
+   -0.5,
+   -1.6,
+   -0.7,
+   0.1,
+   -1,
+   -0.1,
+   -1.3,
+   -0.4,
+   -1.5,
+   -0.7,
+   0.2,
+   -1,
+   -0.1,
+   -1.2,
+   -0.4,
+   -1.5,
+   -0.6,
+   -1.8,
+   -0.9,
+   0,
+   -1.2,
+   -0.3,
+   -1.5,
+   -0.6,
+   0.3,
+   -0.9,
+   0,
+   -1.1,
+   -0.3,
+   -1.4,
+   -0.5,
+   -1.7,
+   -0.8,
+   0,
+   -1.1,
+   -0.2,
+   -1.4,
+   -0.5,
+   0.4,
+   -0.8,
+   0.1,
+   -1
+  ],
+  "tracePeakErrMs": [
+   1,
+   0.9,
+   4,
+   5.1,
+   3.1,
+   8.6,
+   5.8,
+   5.1,
+   8.1,
+   0.8,
+   7.4,
+   2.8,
+   0.3,
+   6.2,
+   4.8,
+   8.5,
+   5.5,
+   8.7,
+   8.9,
+   6.7,
+   2.8,
+   8.8,
+   6.3,
+   8.4,
+   8.4,
+   6,
+   8.6,
+   0.8,
+   8.9,
+   7.6,
+   0.4
+  ]
+ },
+ "structure": {
+  "frames": 3145,
+  "fps": 59.880239520962,
+  "frameMsP95": 33.400000000001455,
+  "zoomStepMax60": 0.0011023713506982005,
+  "zoomStepMaxRaw": 0.0022003471785803086,
+  "zoomMin": 0.9345048758842717,
+  "zoomMax": 1.08076179276664,
+  "rotJerkMax60": 0.16862487844043522,
+  "rotJerkMaxRaw": 0.33792425639464696,
+  "rotVelAbsMax": 9.886185205242283,
+  "hueStepMax60": 0.4866171738861056,
+  "diffP50": 2.610683600266993,
+  "diffP99": 5.637442129629628,
+  "diffMax60": 7.365885416666657,
+  "innerFlowAccP99": 89.86594164759393,
+  "sections": {
+   "verse": {
+    "rotAbs": 3.503210284515748,
+    "zoom": 0.9763945963886079,
+    "drive": 0.18382927983083971,
+    "beatFxP95": 0.2869465545855974,
+    "spark": 0.044140327617603524,
+    "inner": 0,
+    "dir": 1,
+    "hue": 10.64915731979854,
+    "cx": 0.7364069737832011,
+    "cy": 0.7142100949611085
+   },
+   "chorus": {
+    "rotAbs": 8.545664620543608,
+    "zoom": 1.0417632391464726,
+    "drive": 0.8003207028182349,
+    "beatFxP95": 0.6413846974689519,
+    "spark": 0.09101959562459355,
+    "inner": 0.8522982088941926,
+    "dir": -1,
+    "hue": 123.93798176362739,
+    "cx": 0.20240853598865513,
+    "cy": 0.10714584146230753
+   },
+   "drop": {
+    "rotAbs": 9.523662582789706,
+    "zoom": 1.0559249952713599,
+    "drive": 0.9248026828345222,
+    "beatFxP95": 0.6966892312689422,
+    "spark": 0.10036802247783724,
+    "inner": 0.8932067331097687,
+    "dir": 1,
+    "hue": 231.48285688538846,
+    "cx": 0.424545633533397,
+    "cy": 0.7999142087764218
+   },
+   "breakdown": {
+    "rotAbs": 4.306883917095677,
+    "zoom": 0.9930503840979489,
+    "drive": 0.28060020095804244,
+    "beatFxP95": 0.00272372941599136,
+    "spark": 0.04528829078991316,
+    "inner": 0.011414024704018755,
+    "dir": -1,
+    "hue": 352.0856956085844,
+    "cx": 0.701030610465256,
+    "cy": 0.19759564271874488
+   }
+  },
+  "analysis": {
+   "renderer": null,
+   "analysisMode": "worker",
+   "duration": 64,
+   "bpm": 119.99971433920777,
+   "beatConf": 1,
+   "beats": 128,
+   "onsets": 158,
+   "sections": [
+    {
+     "start": 0,
+     "end": 15.999637188208617,
+     "intensity": 0.18234988615701073
+    },
+    {
+     "start": 15.999637188208617,
+     "end": 31.999274376417233,
+     "intensity": 0.7953433081725942
+    },
+    {
+     "start": 31.999274376417233,
+     "end": 47.99,
+     "intensity": 0.9216084546601272
+    },
+    {
+     "start": 47.99,
+     "end": 64,
+     "intensity": 0.2736820766712215
+    }
+   ],
+   "scenes": 4,
+   "lifts": [
+    {
+     "t": 15.999637188208617,
+     "mag": 1
+    },
+    {
+     "t": 31.999274376417233,
+     "mag": 0.21790041853580844
+    }
+   ],
+   "stats": {
+    "ref": 238.62255859375,
+    "refG": [
+     10,
+     60,
+     189.56796264648438
+    ],
+    "acn": 0.875847761992841,
+    "onsets": 158,
+    "beats": 128,
+    "novTh": 0.7722360151479934
+   },
+   "palette": [
+    [
+     0.6525778533619107,
+     0.6578524964337207,
+     1
+    ],
+    [
+     0.9040634778409272,
+     0.7351945279822153,
+     1
+    ],
+    [
+     1,
+     0.769045536817132,
+     0.7443688011508653
+    ]
+   ],
+   "points": [
+    [
+     0.7,
+     0.7
+    ],
+    [
+     0.1,
+     0.09999999999999998
+    ],
+    [
+     0.5,
+     0.9
+    ],
+    [
+     0.7,
+     0.09999999999999998
+    ],
+    [
+     0.1,
+     0.7
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  }
+ },
+ "pad": {
+  "frames": 1046,
+  "fps": 59.88023952095874,
+  "frameMsP95": 33.29999999999927,
+  "zoomStepMax60": 0.00015513393031918227,
+  "zoomStepMaxRaw": 0.00031088839635962096,
+  "zoomMin": 0.969185566946797,
+  "zoomMax": 1.0084734506527857,
+  "rotJerkMax60": 0.011994324843329558,
+  "rotJerkMaxRaw": 0.02547888232999851,
+  "rotVelAbsMax": 4.120449081929898,
+  "hueStepMax60": 0.10274474367853795,
+  "diffP50": 2.1993050935165743,
+  "diffP99": 5.124155623937096,
+  "diffMax60": 5.2751845845355545,
+  "innerFlowAccP99": 0.731156535532465,
+  "analysis": {
+   "renderer": null,
+   "analysisMode": "worker",
+   "duration": 40,
+   "bpm": 115.10370427745782,
+   "beatConf": 0,
+   "beats": 78,
+   "onsets": 0,
+   "sections": [
+    {
+     "start": 0,
+     "end": 28.76,
+     "intensity": 0.2381515782628293
+    },
+    {
+     "start": 28.76,
+     "end": 40,
+     "intensity": 0.25502164865412363
+    }
+   ],
+   "scenes": 3,
+   "lifts": [],
+   "stats": {
+    "ref": 120,
+    "refG": [
+     10,
+     60,
+     40
+    ],
+    "acn": 0.300748042268321,
+    "onsets": 0,
+    "beats": 78,
+    "novTh": 0.7822442901277658
+   },
+   "palette": [
+    [
+     0.6525778533619107,
+     0.6578524964337207,
+     1
+    ],
+    [
+     0.9040634778409272,
+     0.7351945279822153,
+     1
+    ],
+    [
+     1,
+     0.769045536817132,
+     0.7443688011508653
+    ]
+   ],
+   "points": [
+    [
+     0.7,
+     0.7
+    ],
+    [
+     0.1,
+     0.09999999999999998
+    ],
+    [
+     0.5,
+     0.9
+    ],
+    [
+     0.7,
+     0.09999999999999998
+    ],
+    [
+     0.1,
+     0.7
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  "hueSpan": 42.666655332587155,
+  "path": 0.6878309197489527
+ },
+ "silence": {
+  "frames": 566,
+  "fps": 59.88023952095874,
+  "frameMsP95": 33.30000000000109,
+  "zoomStepMax60": 0.00015457497875637064,
+  "zoomStepMaxRaw": 0.0003088408075552218,
+  "zoomMin": 0.9425181902072125,
+  "zoomMax": 0.9827646575645831,
+  "rotJerkMax60": 0.002382106035342456,
+  "rotJerkMaxRaw": 0.007056035515445203,
+  "rotVelAbsMax": 1.9790187326373678,
+  "hueStepMax60": 0.016666667188151282,
+  "diffP50": 1.1434018537000215,
+  "diffP99": 1.2004347785909815,
+  "diffMax60": 1.2280127245508787,
+  "innerFlowAccP99": 0.18269386002684207
+ },
+ "tempo": [
+  {
+   "label": "72 BPM",
+   "detected": 143.99749035897764,
+   "conf": 1,
+   "octave": 2,
+   "within": 1
+  },
+  {
+   "label": "90 BPM swung",
+   "detected": 89.99971768986707,
+   "conf": 1,
+   "octave": 1,
+   "within": 1
+  },
+  {
+   "label": "105 BPM",
+   "detected": 105.04387055067241,
+   "conf": 1,
+   "octave": 1,
+   "within": 1
+  },
+  {
+   "label": "128 BPM",
+   "detected": 127.92080729017646,
+   "conf": 1,
+   "octave": 1,
+   "within": 1
+  },
+  {
+   "label": "140 BPM half-time",
+   "detected": 139.912057908508,
+   "conf": 1,
+   "octave": 1,
+   "within": 1
+  },
+  {
+   "label": "174 BPM",
+   "detected": 86.98566264157827,
+   "conf": 1,
+   "octave": 0.5,
+   "within": 1
+  }
+ ],
+ "perf": {
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "runs": [
+   {
+    "label": "1920×1080, 16 seg, WebGL2, scale 1.0 (forced)",
+    "fps": 10,
+    "p95ms": 100,
+    "jsMs": 0.20000000018626451,
+    "jsMsP95": 0.30000000074505806,
+    "scale": 1,
+    "renderer": "webgl2"
+   },
+   {
+    "label": "1920×1080, 16 seg, WebGL2, scale 0.5 (forced)",
+    "fps": 15.015015015014933,
+    "p95ms": 83.30000000000018,
+    "jsMs": 0.20000000018626451,
+    "jsMsP95": 0.30000000074505806,
+    "scale": 0.5,
+    "renderer": "webgl2"
+   },
+   {
+    "label": "1920×1080, 16 seg, WebGL2, adaptive",
+    "fps": 12.00480192076815,
+    "p95ms": 100,
+    "jsMs": 0.20000000018626451,
+    "jsMsP95": 0.2999999998137355,
+    "scale": 0.5220062499999999,
+    "renderer": "webgl2"
+   },
+   {
+    "label": "1280×720, 16 seg, WebGL2, adaptive",
+    "fps": 30.030030030029046,
+    "p95ms": 50,
+    "jsMs": 0.19999999925494194,
+    "jsMsP95": 0.2999999998137355,
+    "scale": 0.5220062499999999,
+    "renderer": "webgl2"
+   },
+   {
+    "label": "1920×1080, 16 seg, Canvas2D fallback, scale 1.0 (forced)",
+    "fps": 10,
+    "p95ms": 100,
+    "jsMs": 79.69999999925494,
+    "jsMsP95": 99.29999999981374,
+    "scale": 1,
+    "renderer": "canvas2d"
+   },
+   {
+    "label": "1920×1080, 16 seg, Canvas2D fallback, adaptive",
+    "fps": 30.030030030030687,
+    "p95ms": 33.400000000001455,
+    "jsMs": 21.799999999813735,
+    "jsMsP95": 31.699999999254942,
+    "scale": 0.5,
+    "renderer": "canvas2d"
+   }
+  ]
+ },
+ "results": [
+  {
+   "scenario": "drums120",
+   "name": "detected tempo",
+   "value": 120.0003489213767,
+   "limit": "> 119",
+   "pass": true,
+   "note": "(true 120)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "detected tempo (upper)",
+   "value": 120.0003489213767,
+   "limit": "< 121",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "beat confidence",
+   "value": 1,
+   "limit": "> 0.6",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "analysis mode",
+   "value": "worker",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "beat grid: max |error| vs true onsets",
+   "value": 1.7687074829915161,
+   "limit": "<= 40",
+   "pass": true,
+   "note": "ms"
+  },
+  {
+   "scenario": "drums120",
+   "name": "beat grid recall (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "beat-effect envelope peaks (2 ms probe): max |error|",
+   "value": 2.0000000049158473,
+   "limit": "<= 40",
+   "pass": true,
+   "note": "ms, n=55"
+  },
+  {
+   "scenario": "drums120",
+   "name": "global zoom change per 60 Hz frame (max)",
+   "value": 0.015626729979465254,
+   "limit": "< 0.5",
+   "pass": true,
+   "note": "% (raw per-frame max 0.046%)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "rotation-velocity change per 60 Hz frame (max)",
+   "value": 0.015589165566289628,
+   "limit": "< 0.6",
+   "pass": true,
+   "note": "°/s (raw 0.046)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "hue change per 60 Hz frame (max)",
+   "value": 0.19861060729811122,
+   "limit": "< 1.5",
+   "pass": true,
+   "note": "°"
+  },
+  {
+   "scenario": "drums120",
+   "name": "inner-flow acceleration p99 (beat surge, local)",
+   "value": 31.425629735272015,
+   "limit": "",
+   "pass": null,
+   "note": "°/s²"
+  },
+  {
+   "scenario": "drums120",
+   "name": "no hard cuts: frame-to-frame luminance diff per 60 Hz frame (max)",
+   "value": 5.61102909920998,
+   "limit": "< 12",
+   "pass": true,
+   "note": "(p50 1.84, p99 5.10; a hard cut ≈ 40–80)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "realtime beat-effect peaks within ±40 ms of true onsets",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=31, median 6.0 ms, max 8.9 ms, frame ≈ 17 ms)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "every beat produces a visible peak",
+   "value": 0.96875,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(31/32 over 16.0 s)"
+  },
+  {
+   "scenario": "drums120",
+   "name": "beat-effect intensity p95 / median",
+   "value": [
+    0.445,
+    0.195
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "centre bloom (lens) p95",
+   "value": 0.03116727448545945,
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "exposure swell p95",
+   "value": 0.057882081187281824,
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "rotation speed range °/s",
+   "value": [
+    3.1,
+    4.98
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "drums120",
+   "name": "audio-graph lead over visual clock (analyser cross-corr.)",
+   "value": 45.00000000000009,
+   "limit": "",
+   "pass": null,
+   "note": "ms — expected ≈ output latency + analyser window; constant ⇒ no drift"
+  },
+  {
+   "scenario": "drums120",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "detected section boundaries (s)",
+   "value": [
+    16,
+    32,
+    47.99
+   ],
+   "limit": "",
+   "pass": null,
+   "note": "(true 16, 32, 48)"
+  },
+  {
+   "scenario": "structure",
+   "name": "section boundaries found within ±1 s",
+   "value": 3,
+   "limit": "== 3",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "section intensities",
+   "value": [
+    0.18,
+    0.8,
+    0.92,
+    0.27
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "lift (drop) events",
+   "value": [
+    "16.00s×1.00",
+    "32.00s×0.22"
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "global zoom change per 60 Hz frame (max)",
+   "value": 0.11023713506982005,
+   "limit": "< 0.5",
+   "pass": true,
+   "note": "% (raw per-frame max 0.220%)"
+  },
+  {
+   "scenario": "structure",
+   "name": "rotation-velocity change per 60 Hz frame (max)",
+   "value": 0.16862487844043522,
+   "limit": "< 0.6",
+   "pass": true,
+   "note": "°/s (raw 0.338)"
+  },
+  {
+   "scenario": "structure",
+   "name": "hue change per 60 Hz frame (max)",
+   "value": 0.4866171738861056,
+   "limit": "< 1.5",
+   "pass": true,
+   "note": "°"
+  },
+  {
+   "scenario": "structure",
+   "name": "inner-flow acceleration p99 (beat surge, local)",
+   "value": 89.86594164759393,
+   "limit": "",
+   "pass": null,
+   "note": "°/s²"
+  },
+  {
+   "scenario": "structure",
+   "name": "no hard cuts: frame-to-frame luminance diff per 60 Hz frame (max)",
+   "value": 7.365885416666657,
+   "limit": "< 12",
+   "pass": true,
+   "note": "(p50 2.61, p99 5.64; a hard cut ≈ 40–80)"
+  },
+  {
+   "scenario": "structure",
+   "name": "verse: |rot| °/s, zoom, drive, beatFx p95, inner ring",
+   "value": [
+    3.503,
+    0.976,
+    0.184,
+    0.287,
+    0
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "chorus: |rot| °/s, zoom, drive, beatFx p95, inner ring",
+   "value": [
+    8.546,
+    1.042,
+    0.8,
+    0.641,
+    0.852
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "drop: |rot| °/s, zoom, drive, beatFx p95, inner ring",
+   "value": [
+    9.524,
+    1.056,
+    0.925,
+    0.697,
+    0.893
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "breakdown: |rot| °/s, zoom, drive, beatFx p95, inner ring",
+   "value": [
+    4.307,
+    0.993,
+    0.281,
+    0.003,
+    0.011
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "chorus rotates clearly faster than verse",
+   "value": 2.4393810038511243,
+   "limit": "> 1.6",
+   "pass": true,
+   "note": "×"
+  },
+  {
+   "scenario": "structure",
+   "name": "chorus drive − verse drive",
+   "value": 0.6164914229873951,
+   "limit": "> 0.35",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "chorus zooms in vs verse",
+   "value": 0.06536864275786469,
+   "limit": "> 0.04",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "beat effects stronger in chorus than verse",
+   "value": 2.2352061288738145,
+   "limit": "> 1.5",
+   "pass": true,
+   "note": "×"
+  },
+  {
+   "scenario": "structure",
+   "name": "inner petal ring opens in the drop, closed in verse",
+   "value": 0.8932067331097687,
+   "limit": "> 0.3",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "rotation direction reverses between verse and chorus",
+   "value": true,
+   "limit": "",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "breakdown calms back down vs drop",
+   "value": 2.2112652131130424,
+   "limit": "> 1.6",
+   "pass": true,
+   "note": "×"
+  },
+  {
+   "scenario": "structure",
+   "name": "sampled image region moves between sections",
+   "value": 0.8085056211573745,
+   "limit": "> 0.1",
+   "pass": true,
+   "note": "uv"
+  },
+  {
+   "scenario": "structure",
+   "name": "zoom 3 s before drop → just before drop",
+   "value": [
+    1.0493,
+    1.0324
+   ],
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "pre-drop inhale (zoom eases back before the hit)",
+   "value": 0.016875604039196412,
+   "limit": "> 0.005",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "structure",
+   "name": "drop hit: beat-effect peak lands on 32.0 s",
+   "value": 7.467564625848411,
+   "limit": "<= 40",
+   "pass": true,
+   "note": "ms (peak 0.63 at 32.007 s)"
+  },
+  {
+   "scenario": "structure",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "pad",
+   "name": "beat confidence stays low (no fake pulse)",
+   "value": 0,
+   "limit": "< 0.25",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "pad",
+   "name": "global zoom change per 60 Hz frame (max)",
+   "value": 0.015513393031918227,
+   "limit": "< 0.5",
+   "pass": true,
+   "note": "% (raw per-frame max 0.031%)"
+  },
+  {
+   "scenario": "pad",
+   "name": "rotation-velocity change per 60 Hz frame (max)",
+   "value": 0.011994324843329558,
+   "limit": "< 0.6",
+   "pass": true,
+   "note": "°/s (raw 0.025)"
+  },
+  {
+   "scenario": "pad",
+   "name": "hue change per 60 Hz frame (max)",
+   "value": 0.10274474367853795,
+   "limit": "< 1.5",
+   "pass": true,
+   "note": "°"
+  },
+  {
+   "scenario": "pad",
+   "name": "inner-flow acceleration p99 (beat surge, local)",
+   "value": 0.731156535532465,
+   "limit": "",
+   "pass": null,
+   "note": "°/s²"
+  },
+  {
+   "scenario": "pad",
+   "name": "no hard cuts: frame-to-frame luminance diff per 60 Hz frame (max)",
+   "value": 5.2751845845355545,
+   "limit": "< 12",
+   "pass": true,
+   "note": "(p50 2.20, p99 5.12; a hard cut ≈ 40–80)"
+  },
+  {
+   "scenario": "pad",
+   "name": "beat-effect intensity stays near zero (max)",
+   "value": 0.004003181024858329,
+   "limit": "< 0.08",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "pad",
+   "name": "hue evolves over 18 s",
+   "value": 42.666655332587155,
+   "limit": "> 15",
+   "pass": true,
+   "note": "°"
+  },
+  {
+   "scenario": "pad",
+   "name": "sampled region wanders",
+   "value": 0.6878309197489527,
+   "limit": "> 0.05",
+   "pass": true,
+   "note": "uv path length"
+  },
+  {
+   "scenario": "pad",
+   "name": "frame visibly different after 18 s",
+   "value": 39.12795291666673,
+   "limit": "> 12",
+   "pass": true,
+   "note": "(mean |Δluma|, 0–255)"
+  },
+  {
+   "scenario": "pad",
+   "name": "never frozen: median per-frame change",
+   "value": 2.1993050935165743,
+   "limit": "> 0.15",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "pad",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "global zoom change per 60 Hz frame (max)",
+   "value": 0.015457497875637063,
+   "limit": "< 0.5",
+   "pass": true,
+   "note": "% (raw per-frame max 0.031%)"
+  },
+  {
+   "scenario": "silence",
+   "name": "rotation-velocity change per 60 Hz frame (max)",
+   "value": 0.002382106035342456,
+   "limit": "< 0.6",
+   "pass": true,
+   "note": "°/s (raw 0.007)"
+  },
+  {
+   "scenario": "silence",
+   "name": "hue change per 60 Hz frame (max)",
+   "value": 0.016666667188151282,
+   "limit": "< 1.5",
+   "pass": true,
+   "note": "°"
+  },
+  {
+   "scenario": "silence",
+   "name": "inner-flow acceleration p99 (beat surge, local)",
+   "value": 0.18269386002684207,
+   "limit": "",
+   "pass": null,
+   "note": "°/s²"
+  },
+  {
+   "scenario": "silence",
+   "name": "no hard cuts: frame-to-frame luminance diff per 60 Hz frame (max)",
+   "value": 1.2280127245508787,
+   "limit": "< 12",
+   "pass": true,
+   "note": "(p50 1.14, p99 1.20; a hard cut ≈ 40–80)"
+  },
+  {
+   "scenario": "silence",
+   "name": "rotation never stops (min |°/s|)",
+   "value": 1.6987813598092896,
+   "limit": "> 1",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "inner flow never stops (min |°/s|)",
+   "value": 2.0872444382021316,
+   "limit": "> 1",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "every second shows motion (min mean frame diff)",
+   "value": 1.1320891203703707,
+   "limit": "> 0.05",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "frame visibly different after 10 s",
+   "value": 24.529995180555556,
+   "limit": "> 8",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "no beat effects on silence (max)",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "no NaN in trace",
+   "value": false,
+   "limit": "== false",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "silence",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "tempo",
+   "name": "72 BPM: tempo within 2% (octave ×2.00 accepted)",
+   "value": 0.0017428062655255872,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 144.0, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "72 BPM: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=51)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "90 BPM swung: tempo within 2% (octave ×1 accepted)",
+   "value": 0.00031367792547865037,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 90.0, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "90 BPM swung: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=33)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "105 BPM: tempo within 2% (octave ×1 accepted)",
+   "value": 0.04178147683087108,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 105.0, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "105 BPM: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=38)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "128 BPM: tempo within 2% (octave ×1 accepted)",
+   "value": 0.061869304549644344,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 127.9, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "128 BPM: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=46)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "140 BPM half-time: tempo within 2% (octave ×1 accepted)",
+   "value": 0.06281577963714868,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 139.9, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "140 BPM half-time: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=50)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "174 BPM: tempo within 2% (octave ×0.50 accepted)",
+   "value": 0.016479722323825552,
+   "limit": "< 2",
+   "pass": true,
+   "note": "detected 87.0, conf 1.00"
+  },
+  {
+   "scenario": "tempo",
+   "name": "174 BPM: tracked beats land on true beats (±40 ms)",
+   "value": 1,
+   "limit": ">= 0.9",
+   "pass": true,
+   "note": "(n=31)"
+  },
+  {
+   "scenario": "tempo",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "GPU in this environment",
+   "value": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "limit": "",
+   "pass": null,
+   "note": "— software rasteriser on CPU: frame rates below are NOT representative of real GPUs"
+  },
+  {
+   "scenario": "perf",
+   "name": "1920×1080, 16 seg, WebGL2, scale 1.0 (forced)",
+   "value": "10.0 fps (p95 100 ms), JS 0.20 ms/frame, final scale 1.00",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "1920×1080, 16 seg, WebGL2, scale 0.5 (forced)",
+   "value": "15.0 fps (p95 83 ms), JS 0.20 ms/frame, final scale 0.50",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "1920×1080, 16 seg, WebGL2, adaptive",
+   "value": "12.0 fps (p95 100 ms), JS 0.20 ms/frame, final scale 0.52",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "1280×720, 16 seg, WebGL2, adaptive",
+   "value": "30.0 fps (p95 50 ms), JS 0.20 ms/frame, final scale 0.52",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "1920×1080, 16 seg, Canvas2D fallback, scale 1.0 (forced)",
+   "value": "10.0 fps (p95 100 ms), JS 79.70 ms/frame, final scale 1.00",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "1920×1080, 16 seg, Canvas2D fallback, adaptive",
+   "value": "30.0 fps (p95 33 ms), JS 21.80 ms/frame, final scale 0.50",
+   "limit": "",
+   "pass": null,
+   "note": ""
+  },
+  {
+   "scenario": "perf",
+   "name": "WebGL2: JS (CPU) cost per frame p95 — 60 fps budget is 16.7 ms",
+   "value": 0.30000000074505806,
+   "limit": "< 2",
+   "pass": true,
+   "note": "ms"
+  },
+  {
+   "scenario": "robust",
+   "name": "Begin/Exit ×4: GainNodes created",
+   "value": 1,
+   "limit": "== 1",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "Begin/Exit ×4: AnalyserNodes created",
+   "value": 1,
+   "limit": "== 1",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "object URLs all revoked",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "controls auto-hide after 3.2 s idle",
+   "value": true,
+   "limit": "",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "ArrowRight seeks +5 s",
+   "value": 5.408635938774764,
+   "limit": "> 4.5",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "Space pauses",
+   "value": true,
+   "limit": "",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "beat effects fade out while paused",
+   "value": 0.00032579132039154026,
+   "limit": "< 0.02",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "M cycles motion mode",
+   "value": "vivid",
+   "limit": "== vivid",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "seek + theme + segment changes: max frame diff per 60 Hz frame",
+   "value": 7.652952197457426,
+   "limit": "< 12",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "tall-alpha.png @ 16 seg: near-black pixels in centre (worst of 4)",
+   "value": 0,
+   "limit": "< 3",
+   "pass": true,
+   "note": "%"
+  },
+  {
+   "scenario": "robust",
+   "name": "tiny.png @ 6 seg: near-black pixels in centre (worst of 4)",
+   "value": 0,
+   "limit": "< 3",
+   "pass": true,
+   "note": "%"
+  },
+  {
+   "scenario": "robust",
+   "name": "painterly.png @ 4 seg: near-black pixels in centre (worst of 4)",
+   "value": 0,
+   "limit": "< 3",
+   "pass": true,
+   "note": "%"
+  },
+  {
+   "scenario": "robust",
+   "name": "prefers-reduced-motion defaults to Calm",
+   "value": "calm",
+   "limit": "== calm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "no WebGL → Canvas2D fallback chosen",
+   "value": "canvas2d",
+   "limit": "== canvas2d",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "Canvas2D fallback: near-black in centre",
+   "value": 0,
+   "limit": "< 3",
+   "pass": true,
+   "note": "%"
+  },
+  {
+   "scenario": "robust",
+   "name": "Canvas2D fallback: no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "no Worker → main-thread analysis",
+   "value": "main-thread",
+   "limit": "== main-thread",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "main-thread analysis: same tempo",
+   "value": 0.0003489213766982857,
+   "limit": "< 1",
+   "pass": true,
+   "note": "(120.00)"
+  },
+  {
+   "scenario": "robust",
+   "name": "main-thread analysis: no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "0.6 s / 22.05 kHz clip: analyses, plays to the end, no errors",
+   "value": true,
+   "limit": "",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "live-analyser fallback: reacts to beats (peaks in 5 s)",
+   "value": 10,
+   "limit": ">= 6",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "live-analyser fallback: no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "opened via file:// — analysis runs in a Worker",
+   "value": "worker",
+   "limit": "== worker",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "opened via file:// — renders (WebGL2)",
+   "value": "webgl2",
+   "limit": "== webgl2",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "opened via file:// — no page errors",
+   "value": 0,
+   "limit": "== 0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "scenario": "robust",
+   "name": "fonts blocked (offline): page load time",
+   "value": 30,
+   "limit": "< 3000",
+   "pass": true,
+   "note": "ms"
+  },
+  {
+   "scenario": "robust",
+   "name": "phone: controls do not overflow horizontally",
+   "value": 0,
+   "limit": "<= 0",
+   "pass": true,
+   "note": "px"
+  }
+ ]
+}
