@@ -479,9 +479,10 @@ if (want('robust')) {
 }
 
 // ═══ report ════════════════════════════════════════════════════════════════
-{ // contact sheet of all screenshots
+try { // contact sheet of all screenshots
   const files = fs.readdirSync(SHOTS).filter((f) => /\.(jpg|png)$/.test(f)).sort();
   const page = await browser.newPage();
+  await page.goto(base + '/kaleidoscope.html');      // same origin as the shots, so the canvas isn't tainted
   const data = await page.evaluate(async ([b, files]) => {
     const ims = await Promise.all(files.map((f) => new Promise((res) => { const im = new Image(); im.onload = () => res([f, im]); im.onerror = () => res(null); im.src = b + '/test/results/shots/' + f; })));
     const ok = ims.filter(Boolean), cw = 384, ch = 216, cols = 4, rows = Math.ceil(ok.length / cols);
@@ -492,7 +493,7 @@ if (want('robust')) {
   }, [base, files]);
   fs.writeFileSync(path.join(RES, 'contact-sheet.jpg'), Buffer.from(data.split(',')[1], 'base64'));
   await page.close();
-}
+} catch (e) { console.log('contact sheet failed:', e.message); }
 await browser.close(); srv.close();
 const prev = fs.existsSync(path.join(RES, 'metrics.json')) && only ? JSON.parse(fs.readFileSync(path.join(RES, 'metrics.json'), 'utf8')) : {};
 fs.writeFileSync(path.join(RES, 'metrics.json'), JSON.stringify({ ...prev, ...metrics, results: [...(prev.results || []).filter((r) => !results.some((n) => n.scenario === r.scenario)), ...results] }, null, 1));

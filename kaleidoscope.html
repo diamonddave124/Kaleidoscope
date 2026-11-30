@@ -1571,7 +1571,7 @@ function direct(dt) {
   P.rot += P.rotVel * dt * DEG;
 
   const breathe = Math.sin((P.wall * TAU) / 14) * 0.022;
-  const zT = 1 + (f.drive - 0.35) * 0.12 * P.motion + breathe - 0.06 * f.inhale * P.react * P.gate;
+  const zT = 1 + (f.drive - 0.35) * 0.12 * P.motion + breathe - 0.09 * f.inhale * (0.5 + 0.5 * P.react) * P.gate;
   P.zoom = ease(P.zoom, clamp(zT, 0.86, 1.22), 0.9, dt);
 
   P.wph += dt * (0.06 + 0.09 * f.drive) * spd;
