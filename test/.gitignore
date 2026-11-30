@@ -1,0 +1,5 @@
+# regenerable: node test/gen-fixtures.mjs
+fixtures/*.wav
+fixtures/*.png
+# bulky raw traces
+results/trace-*.json
